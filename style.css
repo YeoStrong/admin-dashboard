@@ -9,10 +9,43 @@
   padding: 0;
 }
 
+.card-button button,
+.search-button,
+.alarm-button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+}
+
 html,
 body {
   height: 100%;
   font-family: "Roboto", sans-serif;
+}
+
+/* .container div {
+  outline: 1px solid rgba(0, 0, 0, 0.2);
+} */
+
+li svg,
+.logo svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+li svg {
+  width: 24px;
+  height: 24px;
+}
+
+button svg {
+  width: 24px;
+  height: 24px;
 }
 
 .container {
@@ -23,9 +56,229 @@ body {
     "sidebar header"
     "sidebar content";
   height: 100vh;
+  overflow: hidden;
+  background-color: #e2e8f0;
 }
 
 .sidebar {
-  background-color: aquamarine;
+  background-color: #1992d4;
   grid-row: 1 / 3;
+}
+
+.sidebar li {
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.sidebar li:hover {
+  color: #afafaf;
+}
+
+.menu1 {
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  color: white;
+  gap: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  color: white;
+  list-style: none;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "search top"
+    "main buttons";
+  align-items: center;
+  justify-items: start;
+  padding: 0 20px;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.user-top,
+.search-area,
+.user-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-area {
+  grid-area: search;
+  width: 100%;
+}
+
+.search-bar {
+  background-color: #e2e8f0;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 15px;
+  width: 80%;
+  height: 30px;
+}
+
+.user-top {
+  grid-area: top;
+}
+
+.user-img-top {
+  width: 40px;
+  height: 40px;
+  background-color: #ccc;
+  border-radius: 50%;
+  background-color: rgb(221, 221, 221);
+  flex-shrink: 0;
+}
+
+.user-img-main {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: rgb(221, 221, 221);
+  background-size: cover;
+  margin-bottom: 15px;
+}
+
+.user-img-main > svg,
+.user-img-top > svg {
+  fill: rgb(95, 95, 95);
+}
+
+.user-main {
+  grid-area: main;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-name-main {
+  margin-bottom: 15px;
+}
+
+.user-top,
+.user-main-button {
+  justify-self: end;
+  margin-right: 50px;
+}
+
+.user-main-button {
+  grid-area: buttons;
+  display: flex;
+  gap: 30px;
+}
+
+.user-main-button button {
+  background-color: #1992d4;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.user-main-button button:hover {
+  background-color: #157ab3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.user-main-button button:active {
+  transform: translateY(0);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "project announcement"
+    "project trending"
+    "project trending";
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.project {
+  grid-area: project;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.announcement,
+.trending {
+  background-color: white;
+  padding: 30px;
+  margin: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.announcement {
+  grid-area: announcement;
+}
+.trending {
+  grid-area: trending;
+}
+
+.card {
+  background-color: white;
+  border-radius: 8px;
+  border-left: 8px solid orange;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #ffffff;
+}
+
+.card-button {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.trend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.trend-text {
+  margin-left: 20px;
+}
+
+.trend-text p:nth-child(1) {
+  color: black;
+}
+
+p {
+  color: rgb(80, 80, 80);
 }
